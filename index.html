@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    
+    <!-- PWA / Mobile Web App Meta Tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="theme-color" content="#030303">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+    
+    <title>Nova OS - Macaron Edition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Noto+Sans+SC:wght@300;400;500;700;900&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+    <!-- APlayer CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aplayer/dist/APlayer.min.css">
+    <style>
+        :root {
+            --p-accent: #818cf8;
+            --p-bg: #030303;
+        }
+
+        html {
+            height: 100%;
+            /* Prevent elastic scrolling (rubber-banding) on iOS */
+            overscroll-behavior: none;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans SC', sans-serif;
+            /* Dark background for desktop "presentation" mode */
+            background: #111; 
+            margin: 0;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* Mobile Viewport Fix: Use dvh to account for browser bars */
+            height: 100vh; 
+            height: 100dvh; 
+            width: 100vw;
+            overflow: hidden;
+            overscroll-behavior: none;
+        }
+
+        #root {
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* --- APlayer 画报级皮肤重构 --- */
+        .aplayer {
+            background: rgba(255, 255, 255, 0.04) !important;
+            backdrop-filter: blur(60px) !important;
+            border: 1px solid rgba(255, 255, 255, 0.12) !important;
+            border-radius: 3.2rem !important;
+            box-shadow: 0 50px 100px rgba(0, 0, 0, 0.6) !important;
+            color: #fff !important;
+            margin: 0 !important;
+            padding: 15px !important;
+            overflow: hidden !important;
+        }
+        .aplayer .aplayer-pic {
+            border-radius: 2.2rem !important;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5) !important;
+            width: 105px !important;
+            height: 105px !important;
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1) !important;
+        }
+        .aplayer .aplayer-pic:hover {
+            transform: scale(1.05) rotate(2deg) !important;
+        }
+        .aplayer .aplayer-info {
+            margin-left: 120px !important;
+            padding: 24px 10px !important;
+        }
+        .aplayer .aplayer-info .aplayer-music .aplayer-title {
+            font-size: 22px !important;
+            font-weight: 900 !important;
+            letter-spacing: -1px !important;
+            color: #fff !important;
+            font-style: italic !important;
+        }
+        .aplayer .aplayer-info .aplayer-music .aplayer-author {
+            font-size: 13px !important;
+            color: rgba(255, 255, 255, 0.45) !important;
+            font-weight: 700 !important;
+            text-transform: uppercase !important;
+            letter-spacing: 2px !important;
+        }
+        .aplayer .aplayer-info .aplayer-controller .aplayer-bar-wrap .aplayer-bar {
+            height: 6px !important;
+            background: rgba(255, 255, 255, 0.06) !important;
+            border-radius: 10px !important;
+        }
+        .aplayer .aplayer-info .aplayer-controller .aplayer-bar-wrap .aplayer-bar .aplayer-played {
+            background: linear-gradient(to right, #818cf8, #c084fc) !important;
+            height: 6px !important;
+        }
+        .aplayer .aplayer-info .aplayer-controller .aplayer-bar-wrap .aplayer-bar .aplayer-played .aplayer-thumb {
+            background: #fff !important;
+            border: none !important;
+            width: 18px !important;
+            height: 18px !important;
+            margin-top: -6px !important;
+            box-shadow: 0 0 25px rgba(129, 140, 248, 1) !important;
+        }
+        .aplayer .aplayer-list {
+            background: rgba(0, 0, 0, 0.5) !important;
+            border-radius: 2.8rem !important;
+            margin-top: 20px !important;
+            border: 1px solid rgba(255, 255, 255, 0.05) !important;
+        }
+        .aplayer .aplayer-list ol li {
+            border-top: 1px solid rgba(255, 255, 255, 0.03) !important;
+            padding: 22px 28px !important;
+            font-weight: 500 !important;
+        }
+        .aplayer .aplayer-list ol li.aplayer-list-light {
+            background: rgba(129, 140, 248, 0.15) !important;
+        }
+        .aplayer .aplayer-lrc {
+            height: 42px !important;
+            margin-top: 12px !important;
+        }
+        .aplayer .aplayer-lrc p.aplayer-lrc-current {
+            color: #818cf8 !important;
+            font-size: 15px !important;
+            font-weight: 800 !important;
+            text-shadow: 0 0 15px rgba(129, 140, 248, 0.5) !important;
+        }
+    </style>
+    <!-- APlayer & MetingJS Dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/aplayer/dist/APlayer.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/meting@2.0.1/dist/Meting.min.js"></script>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.563.0",
+    "lunar-javascript": "https://esm.sh/lunar-javascript@^1.7.7",
+    "path": "https://esm.sh/path@^0.12.7",
+    "url": "https://esm.sh/url@^0.11.4",
+    "vite": "https://esm.sh/vite@^7.3.1",
+    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.4"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>

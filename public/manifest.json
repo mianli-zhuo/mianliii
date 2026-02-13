@@ -1,0 +1,22 @@
+
+{
+  "name": "Nova OS",
+  "short_name": "Nova",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#030303",
+  "theme_color": "#030303",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "https://api.dicebear.com/7.x/shapes/svg?seed=NovaOS&backgroundColor=0a0a0a",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "https://api.dicebear.com/7.x/shapes/svg?seed=NovaOS&backgroundColor=0a0a0a",
+      "sizes": "512x512",
+      "type": "image/svg+xml"
+    }
+  ]
+}

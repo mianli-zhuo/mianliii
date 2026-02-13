@@ -1,0 +1,8 @@
+{
+  "name": "眠离-Nova OS",
+  "description": "A high-end, editorial-style smartphone OS simulation featuring character-driven apps, AI-powered interactions, and deep world-building lore.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
